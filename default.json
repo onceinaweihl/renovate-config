@@ -14,7 +14,7 @@
   "prConcurrentLimit": 10,
   "prHourlyLimit": 4,
   "rangeStrategy": "bump",
-  "rebaseWhen": "behind-base-branch",
+  "rebaseWhen": "conflicted",
   "gitIgnoredAuthors": [
     "41898282+github-actions[bot]@users.noreply.github.com"
   ],
@@ -48,6 +48,13 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "One PR a week per repository for every minor and patch update. Each Renovate PR runs the apps' PR checks and the autofix, so one grouped PR costs one run where a PR per package cost one each. First in the list, so the ecosystem groups below keep their own PRs and override this one.",
+      "matchPackageNames": ["*"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch"
+    },
     {
       "description": "Riverpod ecosystem moves in lockstep",
       "matchPackageNames": [
